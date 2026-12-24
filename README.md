@@ -6,7 +6,9 @@
 ### [Ready to Buy? Click Here!](#where-to-buy---)  
 
 ## Firmware in this repository
-ZMK v0.3.0 firmware for the **ZitaoTech Q20 of 2026**: 40 keys, no shoulder keys, Bluetooth name `ZitaoTech_q20`. The rest of this page is about the BBQ20 of 2024, which is wired differently. Do not flash this firmware on a BBQ20, or BBQ20 firmware on the new model.
+ZMK v0.3.0 firmware for the **ZitaoTech Q20 of 2026**: 40 keys, no shoulder keys, Bluetooth name `ZitaoTech_q20`. The rest of this page is about the BBQ20 of 2024, which is wired differently. Do not flash this firmware on a BBQ20.
+
+**Never flash BBQ20 firmware, such as the files in [Firmware](Firmware), on the 2026 model.** It waits forever for a clock crystal while starting, and the trackpad does not lead back to the bootloader from it.
 
 The board and its drivers are in [config/boards/arm/zitaotech_q20](config/boards/arm/zitaotech_q20), the keymap in [config/zitaotech_q20.keymap](config/zitaotech_q20.keymap) and the settings in [config/zitaotech_q20.conf](config/zitaotech_q20.conf). It is built by GitHub Actions like [zmk_config_Q20](https://github.com/ZitaoTech/zmk_config_Q20), with the workflow pinned to the ZMK release in [config/west.yml](config/west.yml); change both together. On a fork, enable the workflows once in the Actions tab. Every push then runs a build; download `firmware.zip` from the run.
 
