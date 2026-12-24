@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+
+description: |
+  Trackpad click. A short press taps the first binding, and holding the trackpad for long-press-ms
+  taps the second binding. The pointer stays put during the press. A press that moves more than
+  move-threshold is a swipe: it moves the pointer or scrolls as usual and taps nothing.
+  Usage: &tpc <click param> <long press param>, e.g. &tpc LCLK RCLK with bindings = <&mkp>, <&mkp>.
+
+compatible: "zmk,behavior-trackpad-click"
+
+include: two_param.yaml
+
+properties:
+  bindings:
+    type: phandles
+    required: true
+  long-press-ms:
+    type: int
+    default: 1000
+  move-threshold:
+    type: int
+    default: 40
+    description: Trackpad motion (|dx| + |dy| in sensor counts) that turns the press into a swipe

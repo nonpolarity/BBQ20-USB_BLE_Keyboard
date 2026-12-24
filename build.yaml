@@ -1,0 +1,5 @@
+include:
+  - board: bbq20
+
+  - board: bbq20
+    shield: settings_reset

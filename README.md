@@ -4,6 +4,56 @@
 ### [How to customoze your own keymap:](https://github.com/ZitaoTech/zmk_config_Q20)  
 ### [Questions or need more info? Join my Discord Channel!](https://discord.gg/WzPthAmMbP)  
 ### [Ready to Buy? Click Here!](#where-to-buy---)  
+
+## Firmware in this repository
+This repository also builds the keyboard firmware: ZMK v0.3.0 with the board and drivers in [config/boards/arm/bbq20](config/boards/arm/bbq20), keymap in [config/bbq20.keymap](config/bbq20.keymap). It is built by GitHub Actions like [zmk_config_Q20](https://github.com/ZitaoTech/zmk_config_Q20), with the workflow pinned to the ZMK release in [config/west.yml](config/west.yml); change both together. On a fork, enable the workflows once in the Actions tab. Every push then runs a build; download `firmware.zip` from the run and flash `bbq20-zmk.uf2` (`settings_reset-bbq20-zmk.uf2` clears the saved settings and pairings). The keymap below replaces the [Keymap](#keymap---) and LED descriptions further down.
+
+### Layers
+Sticky keys (aA, alt, 0 tapped) apply to the next key only and are released after 2 s.
+
+**Layer 0, QWERTY**
+| Key | Tap | Other |
+|:---|:---|:---|
+| Call | Scroll Lock: trackpad scroll mode on/off | Shift+tap: Caps Word; hold: left mouse button, for dragging |
+| BlackBerry | GUI | |
+| Trackpad press | left click | hold 1 s: right click |
+| Back | Back | hold: Esc |
+| End call | Tab | |
+| ← (end of the A row) | Backspace | Shift+tap: Delete |
+| alt | sticky Alt | |
+| $ | navigation layer for the next key | double tap: lock the navigation layer, hold: navigation layer while held |
+| left aA / right aA | sticky Shift | |
+| 0 | sticky Ctrl | hold: Ctrl |
+| SYM | symbol layer for the next key | double tap: lock the symbol layer, hold: symbol layer while held |
+| $ + SYM held together 1 s | lock the system layer | |
+
+**Layer 1, symbols**: the symbols printed on the keys. Shift + 1 / 2 / 8 / 9 / _ / - / + / ; / ' types \` ~ \ \| [ ] = { }. SYM goes back to layer 0.
+
+**Layer 2, navigation**: Q A = F11 F12, W E R / S D F / Z X C = F1-F9, space = F10, T = Ctrl+Alt+Tab, G = Ctrl+Shift+Esc, Y H = Page Up / Page Down, U I O = Home Up End, J K L = Left Down Right, P = Menu, 0 = Ctrl. $ goes back to layer 0, SYM to layer 1.
+
+**Layer 3, system**: system keys need a double tap.
+| Key | Action |
+|:---|:---|
+| Y U I O | select Bluetooth device 1-4 |
+| P (double tap) | trackpad power on/off |
+| G / J / L | key backlight down / on-off / up |
+| V (double tap) | bootloader, for flashing |
+| B (double tap) | clear the current Bluetooth pairing |
+| N (double tap) | toggle USB / Bluetooth output |
+| M (double tap) | reboot |
+| $ or SYM | back to layer 0 |
+
+### Trackpad
+- Scroll mode follows Scroll Lock (tap the Call key) instead of Caps Lock. Each swipe scrolls one way only, vertical or horizontal, decided after the first 16 sensor counts. `CONFIG_A320_TRACKPAD_SCROLL_INTERVAL` in [config/bbq20.conf](config/bbq20.conf) is the movement per wheel step, the bigger the slower. To reverse a direction, flip `scroll_remainder_y -= dy` or `scroll_remainder_x += dx` in `a320_scroll_steps()` in [a320.c](config/boards/arm/bbq20/custom_driver/a320.c).
+- In mouse mode hold the left aA to halve the pointer speed or 0 to double it. The base speed is set by `CONFIG_A320_TRACKPAD_SPEEDMULTIPLIER_HORIZONTAL` / `_VERTICAL` (percent).
+- To drag or select text, hold the Call key with one thumb (the left button goes down after 0.2 s) and move on the trackpad with the other. Release the Call key to drop.
+- The Q20 has no shoulder keys, so the trackpad press gives both buttons: a short press is a left click, holding it for 1 s a right click. The pointer stays put during the press. A press that moves more than `move-threshold` sensor counts (set in the keymap) is taken as a swipe and clicks nothing: raise it if clicks get lost, lower it if swipes click.
+- To get the plain left click of the original firmware back, change `&tpc LCLK RCLK` to `&mkp LCLK` in the keymap.
+
+### LEDs
+- Key backlight: on at 40% at power-on, off after 30 s without a key press, adjusted on layer 3. The level is saved.
+- Big button LED: blinks on layer 1, breathes on layer 2, double-flashes on layer 3. On layer 0 it is on in scroll mode and flashes once a second on USB output, otherwise off. It peaks at the key backlight level (at least 20) and turns off after `CONFIG_INDICATOR_LED_IDLE_TIMEOUT` ms without a key press or trackpad movement (0 keeps it on).
+
 ## Compare of the 4 Wireless keyboards:  
 |Keyboard Type |Dimension |Trackpad Backlight |Layout |
 |:---|:---|:---    |:---  |
