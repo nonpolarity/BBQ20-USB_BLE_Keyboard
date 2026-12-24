@@ -1,5 +1,5 @@
-identifier: bbq20
-name: bbq20
+identifier: zitaotech_q20
+name: zitaotech_q20
 type: mcu
 arch: arm
 toolchain:

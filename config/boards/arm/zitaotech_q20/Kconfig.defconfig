@@ -1,10 +1,10 @@
-# Copyright (c) 2023 ZitaoTech
+# Copyright (c) 2025 ZitaoTech
 # SPDX-License-Identifier: MIT
 
-if BOARD_BBQ20
+if BOARD_ZITAOTECH_Q20
 
 config ZMK_KEYBOARD_NAME
-    default "bbq20"
+    default "ZitaoTech_q20"
 
 if USB_DEVICE_STACK
 
@@ -26,4 +26,4 @@ endif # ZMK_BACKLIGHT
 config BT_CTLR
     default BT
 
-endif # BOARD_BBQ20
+endif # BOARD_ZITAOTECH_Q20

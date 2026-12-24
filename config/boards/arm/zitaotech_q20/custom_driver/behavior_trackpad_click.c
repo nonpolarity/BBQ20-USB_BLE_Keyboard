@@ -1,8 +1,8 @@
 /*
  * Trackpad click behavior: a short press clicks the first binding, and holding the trackpad for
  * long-press-ms clicks the second binding. The pointer stays put during the press, so the click
- * lands where it was aimed. Moving more than move-threshold while pressed is a swipe that closed the
- * trackpad switch by accident: it moves the pointer (or scrolls) as usual and clicks nothing.
+ * lands where it was aimed. Moving more than move-threshold while pressed is a swipe that closed
+ * the trackpad switch by accident: it moves the pointer (or scrolls) as usual and clicks nothing.
  *
  * SPDX-License-Identifier: MIT
  */

@@ -1,0 +1,51 @@
+# Copyright (c) 2025 ZitaoTech
+# SPDX-License-Identifier: MIT
+
+# What the board and its drivers need. Settings to change are in config/zitaotech_q20.conf.
+
+CONFIG_SOC_SERIES_NRF52X=y
+CONFIG_SOC_NRF52840_QIAA=y
+CONFIG_BOARD_ZITAOTECH_Q20=y
+
+# Enable MPU
+CONFIG_ARM_MPU=y
+
+CONFIG_PINCTRL=y
+
+# enable GPIO
+CONFIG_GPIO=y
+
+# The factory firmware runs the 32 kHz clock from the internal RC oscillator. Without a crystal on the
+# board, the default setting (crystal) would wait for it forever and the keyboard would not start.
+CONFIG_CLOCK_CONTROL_NRF_K32SRC_RC=y
+
+# Build Configuration
+CONFIG_USE_DT_CODE_PARTITION=y
+CONFIG_BUILD_OUTPUT_UF2=y
+
+# Flash configuration
+CONFIG_MPU_ALLOW_FLASH_WRITE=y
+CONFIG_NVS=y
+CONFIG_SETTINGS_NVS=y
+CONFIG_FLASH=y
+CONFIG_FLASH_PAGE_LAYOUT=y
+CONFIG_FLASH_MAP=y
+
+# Enable both USB and BLE
+CONFIG_ZMK_USB=y
+CONFIG_ZMK_BLE=y
+
+# Trackpad, its power switch and Scroll Lock for the scroll mode
+CONFIG_I2C=y
+CONFIG_I2C_NRFX=y
+CONFIG_INPUT=y
+CONFIG_ZMK_POINTING=y
+CONFIG_ZMK_EXT_POWER=y
+CONFIG_ZMK_HID_INDICATORS=y
+
+# Key backlight
+CONFIG_ZMK_BACKLIGHT=y
+
+# Matrix scan: the columns float when they are not scanned (open source in the board DTS), so give the
+# scanned column 5 microseconds to discharge through the row pull-downs before the next column is read
+CONFIG_ZMK_KSCAN_MATRIX_WAIT_BETWEEN_OUTPUTS=5

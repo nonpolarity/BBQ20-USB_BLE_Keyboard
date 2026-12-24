@@ -3,8 +3,9 @@
  *
  * SPDX-License-Identifier: MIT
  */
-   
+
 #include <behaviors.dtsi>
+#include <input/processors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/outputs.h>
@@ -12,17 +13,14 @@
 #include <dt-bindings/zmk/backlight.h>
 #include <dt-bindings/zmk/ext_power.h>
 
-
-
-#include <zephyr/dt-bindings/input/input-event-codes.h>
-#include <dt-bindings/zmk/keys.h>
-
 #define DEFAULT 0
 #define SYM 1
 #define UPPER 2
 #define SYSTEM 3
+#define MOUSE 4
 
-#define SL_TO(layer) &sl_to layer layer //tap -> sticky layer, double tap -> to layer
+#define TP_DEC 0
+#define TP_INC 1
 
 &sl {
     release-after-ms = <3000>;
@@ -31,6 +29,19 @@
 
 &sk {
     release-after-ms = <2000>;
+};
+
+/*
+ * For 0.8 s after the trackpad moved, Q is the left button and End the right one, like in the
+ * factory firmware. Any other key ends that at once, and brushing the trackpad while typing does
+ * not start it. Delete these two blocks to turn it off.
+ */
+&bbtrackpad_listener {
+    input-processors = <&zip_temp_layer MOUSE 800>;
+};
+&zip_temp_layer {
+    require-prior-idle-ms = <300>;
+    excluded-positions = <4 5>;    /* End, Q */
 };
 
 
@@ -69,19 +80,11 @@
         };
     };
     behaviors {
-        tdc_to_SYM: td_comma_to_layer {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <400>;
-            bindings = <&mt DLLR SEMI>, <&to SYM>;
-        };
-    };
-    behaviors {
         td1: tap_stickylayer_doubletap_tolayer_1 {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <400>;
-            bindings = <&sl 1>, <&to 1>;
+            bindings = <&sl SYM>, <&to SYM>;
         };
         td_nav: tap_stickylayer_doubletap_tolayer_nav {
             compatible = "zmk,behavior-tap-dance";
@@ -103,8 +106,8 @@
     sk_kp: behavior_sk_kp {
         compatible = "zmk,behavior-hold-tap";
         #binding-cells = <2>;
-        flavor = "hold-preferred";      
-        tapping-term-ms = <400>;       
+        flavor = "hold-preferred";
+        tapping-term-ms = <400>;
         bindings = <&kp &sk>;          /* hold=kp, tap=sticky key */
         };
     };
@@ -134,14 +137,6 @@
         };
     };
     behaviors {
-        hm: homerow_mods {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            tapping-term-ms = <500>;
-            bindings = <&out &kp>;
-        };
-    };
-    behaviors {
         tpc: trackpad_click {
             compatible = "zmk,behavior-trackpad-click";
             #binding-cells = <2>;
@@ -150,17 +145,35 @@
             move-threshold = <40>;     /* a press that moves more trackpad counts than this is a swipe: no click */
         };
     };
+    /*
+     * The Q20 has no shoulder keys, so the mouse buttons stay where the factory firmware has them:
+     * hold Call = left button, hold End = right button. Drag by holding Call with one thumb and
+     * moving on the trackpad with the other.
+     */
     behaviors {
         scroll_drag: scroll_mode_or_drag {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
             tapping-term-ms = <200>;
-            bindings = <&mkp>, <&scroll_cw>;    /* &scroll_drag LCLK 0: tap = scroll mode / Caps Word, hold = left button, to drag on the trackpad with the other thumb */
+            bindings = <&mkp>, <&scroll_cw>;    /* &scroll_drag LCLK 0: hold = left button, tap = scroll mode / Caps Word */
+        };
+        click_key: mouse_button_or_key {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&mkp>, <&kp>;           /* &click_key RCLK TAB: hold = right button, tap = Tab */
         };
     };
     behaviors {
-        /* symbol layer: Shift + key types the symbol shown in the key's top-right corner on the diagram */
+        tp_level: trackpad_level {
+            compatible = "zmk,behavior-trackpad-level";
+            #binding-cells = <1>;    /* &tp_level TP_DEC / TP_INC: pointer speed and trackpad LED brightness down / up */
+        };
+    };
+    behaviors {
+        /* symbol layer: Shift + key types the second symbol */
         sym_1: shift_1_grave {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
@@ -220,9 +233,9 @@
         compatible = "zmk,combos";
         combo_system {
             timeout-ms = <100>;
-            key-positions = <35 40>;    /* the navigation layer key ($) and the symbol layer key, pressed within 0.1 s */
+            key-positions = <33 38>;    /* the navigation layer key ($) and the symbol layer key, pressed within 0.1 s */
             bindings = <&lp_sys SYSTEM 0>;   /* held together for 1 s: lock the system layer; a shorter press does nothing */
-            layers = <DEFAULT SYM UPPER>;
+            layers = <DEFAULT SYM UPPER MOUSE>;
         };
     };
 
@@ -230,19 +243,18 @@
         compatible = "zmk,keymap";
 
         default_layer {
+            display-name = "QWERTY";
 
             bindings = <
-//         --------------------------------------------------------------------------------------------------------------------------         
-//         | (no shoulder keys on the Q20: positions 0 and 1 are never pressed)                                         |
+// -----------------------------------------------------------------------------------------------------------------------------------
 // |         Call key      |      Blackberry Key        |    Trackpad    |             Back Key                |             Endcall Key          |
-// |     Q      |     W    |     E    |     R    |      T      |       Y        |       U        |        I        |       O      |      P        |     
-// |     A      |     S    |     D    |     F    |      G      |       H        |       J        |        K        |       L      |      ←        |  
-// |     alt    |     Z    |     X    |     C    |      V      |       B        |       N        |        M        |       $      |    Enter      |   
-//        |         aA     |         0           |           SPACE              |         SYM         |        aA          |       
+// |     Q      |     W    |     E    |     R    |      T      |       Y        |       U        |        I        |       O      |      P        |
+// |     A      |     S    |     D    |     F    |      G      |       H        |       J        |        K        |       L      |      ←        |
+// |     alt    |     Z    |     X    |     C    |      V      |       B        |       N        |        M        |       $      |    Enter      |
+//        |         aA     |         0           |           SPACE              |         SYM         |        aA          |
 //        -----------------------------------------------------------------------------------------------------------------
 
-                 &mkp LCLK                                                                                          &mkp RCLK
-    &scroll_drag LCLK 0     &kp LGUI                            &tpc LCLK RCLK                     &ht K_BACK ESC                    &kp TAB
+    &scroll_drag LCLK 0     &kp LGUI                            &tpc LCLK RCLK                     &ht K_BACK ESC                    &click_key RCLK TAB
     &kp Q              &kp W      &kp E       &kp R     &kp T         &kp Y             &kp U            &kp I            &kp O            &kp P
     &kp A              &kp S      &kp D       &kp F     &kp G         &kp H             &kp J            &kp K            &kp L            &bspc_del
     &sk LALT           &kp Z      &kp X       &kp C     &kp V         &kp B             &kp N            &kp M            &td_nav          &kp ENTER
@@ -251,9 +263,9 @@
         };
 
         sym_layer {
+            display-name = "Symbols";
 
-            bindings = <        
-                 &trans                                                                                             &trans
+            bindings = <
     &trans                  &trans                              &trans                             &trans                            &trans
     &kp HASH     &sym_1     &sym_2      &kp N3    &kp LPAR      &kp RPAR          &sym_under       &sym_minus       &sym_plus        &kp AT
     &kp STAR     &kp N4     &kp N5      &kp N6    &kp SLASH     &kp COLON         &sym_semi        &sym_apos        &kp DQT          &trans
@@ -263,9 +275,9 @@
         };
 
         upper_layer {
+            display-name = "Navigation";
 
             bindings = <
-                 &trans                                                                                             &trans
     &trans                  &trans                              &trans                             &trans                            &trans
     &kp F11      &kp F1     &kp F2      &kp F3          &kp LC(LA(TAB))     &kp PG_UP        &kp HOME         &kp UP           &kp END          &kp K_APP
     &kp F12      &kp F4     &kp F5      &kp F6          &kp LC(LS(ESC))     &kp PG_DN        &kp LEFT         &kp DOWN         &kp RIGHT        &trans
@@ -275,14 +287,26 @@
         };
 
         system_layer {
+            display-name = "System";
 
             bindings = <
-                 &trans                                                                                             &trans
     &trans                  &trans                              &trans                             &trans                            &trans
     &none        &none      &none       &none           &none               &bt BT_SEL 0     &bt BT_SEL 1     &bt BT_SEL 2     &bt BT_SEL 3     &td_tp_pwr
-    &none        &none      &none       &none           &bl BL_DEC          &none            &bl BL_TOG       &none            &bl BL_INC       &trans
+    &none        &none      &none       &none           &bl BL_DEC          &tp_level TP_DEC &bl BL_TOG       &tp_level TP_INC &bl BL_INC       &trans
     &trans       &none      &none       &none           &td_boot            &td_bt_clr       &td_out          &td_reset        &to DEFAULT      &trans
     &trans                  &trans                                          &trans                            &to DEFAULT                       &trans
+            >;
+        };
+
+        mouse_layer {
+            display-name = "Mouse";
+
+            bindings = <
+    &trans                  &trans                              &trans                             &trans                            &mkp RCLK
+    &mkp LCLK    &trans     &trans      &trans          &trans              &trans           &trans           &trans           &trans           &trans
+    &trans       &trans     &trans      &trans          &trans              &trans           &trans           &trans           &trans           &trans
+    &trans       &trans     &trans      &trans          &trans              &trans           &trans           &trans           &trans           &trans
+    &trans                  &trans                                          &trans                            &trans                            &trans
             >;
         };
     };

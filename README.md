@@ -6,7 +6,17 @@
 ### [Ready to Buy? Click Here!](#where-to-buy---)  
 
 ## Firmware in this repository
-This repository also builds the keyboard firmware: ZMK v0.3.0 with the board and drivers in [config/boards/arm/bbq20](config/boards/arm/bbq20), keymap in [config/bbq20.keymap](config/bbq20.keymap). It is built by GitHub Actions like [zmk_config_Q20](https://github.com/ZitaoTech/zmk_config_Q20), with the workflow pinned to the ZMK release in [config/west.yml](config/west.yml); change both together. On a fork, enable the workflows once in the Actions tab. Every push then runs a build; download `firmware.zip` from the run and flash `bbq20-zmk.uf2` (`settings_reset-bbq20-zmk.uf2` clears the saved settings and pairings). The keymap below replaces the [Keymap](#keymap---) and LED descriptions further down.
+ZMK v0.3.0 firmware for the **ZitaoTech Q20 of 2026**: 40 keys, no shoulder keys, Bluetooth name `ZitaoTech_q20`. The rest of this page is about the BBQ20 of 2024, which is wired differently. Do not flash this firmware on a BBQ20, or BBQ20 firmware on the new model.
+
+The board and its drivers are in [config/boards/arm/zitaotech_q20](config/boards/arm/zitaotech_q20), the keymap in [config/zitaotech_q20.keymap](config/zitaotech_q20.keymap) and the settings in [config/zitaotech_q20.conf](config/zitaotech_q20.conf). It is built by GitHub Actions like [zmk_config_Q20](https://github.com/ZitaoTech/zmk_config_Q20), with the workflow pinned to the ZMK release in [config/west.yml](config/west.yml); change both together. On a fork, enable the workflows once in the Actions tab. Every push then runs a build; download `firmware.zip` from the run.
+
+### Flashing, and going back to the factory firmware
+1. Start the bootloader: switch the keyboard off and unplug it, hold the trackpad down, plug the USB cable in, and let go when the drive `NICENANO` appears. This works with the factory firmware and with this one, also when the rest of the firmware does not start. V double-tapped on the system layer does the same.
+2. Before the first flash, copy `CURRENT.UF2` from that drive to the computer. It is the factory firmware and the only way back to it. It holds the program only, not the settings and pairings.
+3. When changing between the factory firmware and this one, in either direction, copy `settings_reset-zitaotech_q20-zmk.uf2` to the drive first. It erases the saved settings and pairings, which the other firmware would misread, and brings the drive back by itself.
+4. Copy `zitaotech_q20-zmk.uf2`, or the saved `CURRENT.UF2`, to the drive. Remove the old pairing on the computer or phone and pair again.
+
+The factory firmware can do things this one cannot: remapping with Vial, macros, combos and tap dances set up at run time, pointer acceleration, LED effects per layer. This one can be remapped over USB with [ZMK Studio](https://zmk.studio).
 
 ### Layers
 Sticky keys (aA, alt, 0 tapped) apply to the next key only and are released after 2 s.
@@ -14,11 +24,11 @@ Sticky keys (aA, alt, 0 tapped) apply to the next key only and are released afte
 **Layer 0, QWERTY**
 | Key | Tap | Other |
 |:---|:---|:---|
-| Call | Scroll Lock: trackpad scroll mode on/off | Shift+tap: Caps Word; hold: left mouse button, for dragging |
+| Call | Scroll Lock: trackpad scroll mode on/off | hold: left mouse button; Shift+tap: Caps Word |
 | BlackBerry | GUI | |
 | Trackpad press | left click | hold 1 s: right click |
-| Back | Back | hold: Esc |
-| End call | Tab | |
+| Back | Esc | hold: Back |
+| End call | Tab | hold: right mouse button |
 | ← (end of the A row) | Backspace | Shift+tap: Delete |
 | alt | sticky Alt | |
 | $ | navigation layer for the next key | double tap: lock the navigation layer, hold: navigation layer while held |
@@ -31,28 +41,30 @@ Sticky keys (aA, alt, 0 tapped) apply to the next key only and are released afte
 
 **Layer 2, navigation**: Q A = F11 F12, W E R / S D F / Z X C = F1-F9, space = F10, T = Ctrl+Alt+Tab, G = Ctrl+Shift+Esc, Y H = Page Up / Page Down, U I O = Home Up End, J K L = Left Down Right, P = Menu, 0 = Ctrl. $ goes back to layer 0, SYM to layer 1.
 
-**Layer 3, system**: system keys need a double tap.
+**Layer 3, system**
 | Key | Action |
 |:---|:---|
 | Y U I O | select Bluetooth device 1-4 |
 | P (double tap) | trackpad power on/off |
 | G / J / L | key backlight down / on-off / up |
+| H / K | trackpad level down / up: the pointer speed and the brightness of the trackpad LED |
 | V (double tap) | bootloader, for flashing |
 | B (double tap) | clear the current Bluetooth pairing |
 | N (double tap) | toggle USB / Bluetooth output |
 | M (double tap) | reboot |
 | $ or SYM | back to layer 0 |
 
-### Trackpad
-- Scroll mode follows Scroll Lock (tap the Call key) instead of Caps Lock. Each swipe scrolls one way only, vertical or horizontal, decided after the first 16 sensor counts. `CONFIG_A320_TRACKPAD_SCROLL_INTERVAL` in [config/bbq20.conf](config/bbq20.conf) is the movement per wheel step, the bigger the slower. To reverse a direction, flip `scroll_remainder_y -= dy` or `scroll_remainder_x += dx` in `a320_scroll_steps()` in [a320.c](config/boards/arm/bbq20/custom_driver/a320.c).
-- In mouse mode hold the left aA to halve the pointer speed or 0 to double it. The base speed is set by `CONFIG_A320_TRACKPAD_SPEEDMULTIPLIER_HORIZONTAL` / `_VERTICAL` (percent).
-- To drag or select text, hold the Call key with one thumb (the left button goes down after 0.2 s) and move on the trackpad with the other. Release the Call key to drop.
-- The Q20 has no shoulder keys, so the trackpad press gives both buttons: a short press is a left click, holding it for 1 s a right click. The pointer stays put during the press. A press that moves more than `move-threshold` sensor counts (set in the keymap) is taken as a swipe and clicks nothing: raise it if clicks get lost, lower it if swipes click.
-- To get the plain left click of the original firmware back, change `&tpc LCLK RCLK` to `&mkp LCLK` in the keymap.
+### Mouse buttons and trackpad
+- Without shoulder keys, the mouse buttons are where the factory firmware has them: hold Call for the left button, hold End for the right one. They go down after 0.2 s. To drag or select text, hold Call with one thumb and move on the trackpad with the other.
+- For 0.8 s after the trackpad moved, Q is the left button and End the right one, without the wait. Any other key ends that at once, and brushing the trackpad while typing does not start it. To turn it off, delete the `&bbtrackpad_listener` and `&zip_temp_layer` blocks in the keymap.
+- A short press on the trackpad is a left click, holding it for 1 s a right click. The pointer stays put during the press. A press that moves more than `move-threshold` sensor counts (set in the keymap) is taken as a swipe and clicks nothing: raise it if clicks get lost, lower it if swipes click. To get the plain left button of the factory firmware back, change `&tpc LCLK RCLK` to `&mkp LCLK` in the keymap.
+- In mouse mode hold the left aA to halve the pointer speed or 0 to double it. The base speed is the trackpad level, 10 to 100: 1.05 pixels per sensor count at level 30, where the factory firmware and this one start, 2.1 at level 100.
+- Scroll mode follows Scroll Lock (tap the Call key) instead of Caps Lock. Each swipe scrolls one way only, vertical or horizontal, decided after the first 16 sensor counts. `CONFIG_A320_TRACKPAD_SCROLL_INTERVAL` is the movement per wheel step, the bigger the slower. To reverse a direction, flip `scroll_remainder_y -= dy` or `scroll_remainder_x += dx` in `a320_scroll_steps()` in [a320.c](config/boards/arm/zitaotech_q20/custom_driver/a320.c).
 
 ### LEDs
-- Key backlight: on at 40% at power-on, off after 30 s without a key press, adjusted on layer 3. The level is saved.
-- Big button LED: blinks on layer 1, breathes on layer 2, double-flashes on layer 3. On layer 0 it is on in scroll mode and flashes once a second on USB output, otherwise off. It peaks at the key backlight level (at least 20) and turns off after `CONFIG_INDICATOR_LED_IDLE_TIMEOUT` ms without a key press or trackpad movement (0 keeps it on).
+- Key backlight: starts at level 90, is adjusted on layer 3 and saved. The levels are squared into the PWM duty, so 10 is a faint glow and 90 is 81%. It is off after 30 s without a key press or trackpad movement.
+- Some of the key LEDs also show the layer: they blink on layer 1, breathe on layer 2 and double-flash on layer 3, up to the key backlight level (at least 20).
+- Trackpad LED: on at the trackpad level in scroll mode and for 5 s after the level was changed, a short flash every second on USB output, otherwise off. It turns off after `CONFIG_TRACKPAD_LED_IDLE_TIMEOUT` ms without a key press or trackpad movement (0 keeps it on).
 
 ## Compare of the 4 Wireless keyboards:  
 |Keyboard Type |Dimension |Trackpad Backlight |Layout |

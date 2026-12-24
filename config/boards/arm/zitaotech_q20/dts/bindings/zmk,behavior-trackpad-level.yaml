@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+
+description: |
+  Trackpad level (10-100): the pointer speed and the brightness of the trackpad LED. The parameter
+  is 0 for one step down, 1 for one step up. The level is saved to flash.
+
+compatible: "zmk,behavior-trackpad-level"
+
+include: one_param.yaml

@@ -7,19 +7,8 @@
 #ifndef A320_H
 #define A320_H
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 #include <stdbool.h>
 #include <stdint.h>
-
-/**
- * @brief check if the touchpad is touched
- *
- * @return true if touched
- */
-bool tp_is_touched(void);
 
 /**
  * @brief Total trackpad motion (|dx| + |dy| in sensor counts) since boot, wrapping on overflow.
@@ -34,9 +23,5 @@ uint32_t a320_motion_counts(void);
  * a320_motion_counts() keeps counting. The motion held back is dropped, not sent later.
  */
 void a320_hold_motion(bool hold);
-
-#ifdef __cplusplus
-}
-#endif
 
 #endif // A320_H

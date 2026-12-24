@@ -1,5 +1,5 @@
 include:
-  - board: bbq20
+  - board: zitaotech_q20
 
-  - board: bbq20
+  - board: zitaotech_q20
     shield: settings_reset
