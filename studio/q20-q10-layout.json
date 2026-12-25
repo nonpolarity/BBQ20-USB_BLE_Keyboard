@@ -1,0 +1,420 @@
+{
+  "$schema": "https://zitaotech.studio/schemas/keyboard-backup/v2.json",
+  "format": "zitaotech-studio-keyboard-backup",
+  "version": 2,
+  "exportedAt": "2026-12-25T00:00:00.000Z",
+  "sections": { "keymap": true, "combos": true, "macros": false, "modules": false },
+  "device": { "name": "ZitaoTech_q20" },
+  "keymap": {
+    "keyboard": "zitaotech-q20",
+    "name": "Q10 Pro layout for the ZitaoTech Q20",
+    "layers": [
+      {
+        "name": "QWERTY",
+        "bindings": [
+          { "type": "raw", "zmk": "&runtime_tap_dance 2", "label": "Runtime Tap Dance POST_FAIL NO" },
+          { "type": "key", "usage": 227, "usagePage": "keyboard" },
+          { "type": "raw", "zmk": "&runtime_tap_dance 0", "label": "Runtime Tap Dance NO NO" },
+          { "type": "raw", "zmk": "&runtime_tap_dance 1", "label": "Runtime Tap Dance ERROR_ROLLOVER NO" },
+          { "type": "raw", "zmk": "&runtime_tap_dance 3", "label": "Runtime Tap Dance ERROR_UNDEFINED NO" },
+          { "type": "key", "usage": 20, "usagePage": "keyboard" },
+          { "type": "key", "usage": 26, "usagePage": "keyboard" },
+          { "type": "key", "usage": 8, "usagePage": "keyboard" },
+          { "type": "key", "usage": 21, "usagePage": "keyboard" },
+          { "type": "key", "usage": 23, "usagePage": "keyboard" },
+          { "type": "key", "usage": 28, "usagePage": "keyboard" },
+          { "type": "key", "usage": 24, "usagePage": "keyboard" },
+          { "type": "key", "usage": 12, "usagePage": "keyboard" },
+          { "type": "key", "usage": 18, "usagePage": "keyboard" },
+          { "type": "key", "usage": 19, "usagePage": "keyboard" },
+          { "type": "key", "usage": 4, "usagePage": "keyboard" },
+          { "type": "key", "usage": 22, "usagePage": "keyboard" },
+          { "type": "key", "usage": 7, "usagePage": "keyboard" },
+          { "type": "key", "usage": 9, "usagePage": "keyboard" },
+          { "type": "key", "usage": 10, "usagePage": "keyboard" },
+          { "type": "key", "usage": 11, "usagePage": "keyboard" },
+          { "type": "key", "usage": 13, "usagePage": "keyboard" },
+          { "type": "key", "usage": 14, "usagePage": "keyboard" },
+          { "type": "key", "usage": 15, "usagePage": "keyboard" },
+          { "type": "key", "usage": 42, "usagePage": "keyboard" },
+          { "type": "sticky_key", "usage": 226, "usagePage": "keyboard" },
+          { "type": "key", "usage": 29, "usagePage": "keyboard" },
+          { "type": "key", "usage": 27, "usagePage": "keyboard" },
+          { "type": "key", "usage": 6, "usagePage": "keyboard" },
+          { "type": "key", "usage": 25, "usagePage": "keyboard" },
+          { "type": "key", "usage": 5, "usagePage": "keyboard" },
+          { "type": "key", "usage": 17, "usagePage": "keyboard" },
+          { "type": "key", "usage": 16, "usagePage": "keyboard" },
+          { "type": "raw", "zmk": "&runtime_tap_dance 5", "label": "Runtime Tap Dance B NO" },
+          { "type": "key", "usage": 40, "usagePage": "keyboard" },
+          { "type": "sticky_key", "usage": 225, "usagePage": "keyboard" },
+          { "type": "raw", "zmk": "&behavior_sk_kp LEFT_CONTROL LEFT_CONTROL", "label": "behavior_sk_kp LCTRL LCTRL" },
+          { "type": "key", "usage": 44, "usagePage": "keyboard" },
+          { "type": "raw", "zmk": "&runtime_tap_dance 4", "label": "Runtime Tap Dance A NO" },
+          { "type": "sticky_key", "usage": 229, "usagePage": "keyboard" }
+        ]
+      },
+      {
+        "name": "Symbols",
+        "bindings": [
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "raw", "zmk": "&kp 34013216", "label": "Key Press 34013216 NO" },
+          { "type": "key", "usage": 30, "usagePage": "keyboard" },
+          { "type": "key", "usage": 31, "usagePage": "keyboard" },
+          { "type": "key", "usage": 32, "usagePage": "keyboard" },
+          { "type": "raw", "zmk": "&kp 34013222", "label": "Key Press 34013222 NO" },
+          { "type": "raw", "zmk": "&kp 34013223", "label": "Key Press 34013223 NO" },
+          { "type": "raw", "zmk": "&kp 34013229", "label": "Key Press 34013229 NO" },
+          { "type": "key", "usage": 45, "usagePage": "keyboard" },
+          { "type": "raw", "zmk": "&kp 34013230", "label": "Key Press 34013230 NO" },
+          { "type": "raw", "zmk": "&kp 34013215", "label": "Key Press 34013215 NO" },
+          { "type": "raw", "zmk": "&kp 34013221", "label": "Key Press 34013221 NO" },
+          { "type": "key", "usage": 33, "usagePage": "keyboard" },
+          { "type": "key", "usage": 34, "usagePage": "keyboard" },
+          { "type": "key", "usage": 35, "usagePage": "keyboard" },
+          { "type": "key", "usage": 56, "usagePage": "keyboard" },
+          { "type": "raw", "zmk": "&kp 34013235", "label": "Key Press 34013235 NO" },
+          { "type": "key", "usage": 51, "usagePage": "keyboard" },
+          { "type": "key", "usage": 52, "usagePage": "keyboard" },
+          { "type": "raw", "zmk": "&kp 34013236", "label": "Key Press 34013236 NO" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "key", "usage": 36, "usagePage": "keyboard" },
+          { "type": "key", "usage": 37, "usagePage": "keyboard" },
+          { "type": "key", "usage": 38, "usagePage": "keyboard" },
+          { "type": "raw", "zmk": "&kp 34013240", "label": "Key Press 34013240 NO" },
+          { "type": "raw", "zmk": "&kp 34013214", "label": "Key Press 34013214 NO" },
+          { "type": "key", "usage": 54, "usagePage": "keyboard" },
+          { "type": "key", "usage": 55, "usagePage": "keyboard" },
+          { "type": "trans" },
+          { "type": "key", "usage": 40, "usagePage": "keyboard" },
+          { "type": "raw", "zmk": "&behavior_sl_mo 5 5", "label": "behavior_sl_mo B B" },
+          { "type": "key", "usage": 39, "usagePage": "keyboard" },
+          { "type": "key", "usage": 44, "usagePage": "keyboard" },
+          { "type": "to", "layer": 0 },
+          { "type": "raw", "zmk": "&behavior_sl_mo 5 5", "label": "behavior_sl_mo B B" }
+        ]
+      },
+      {
+        "name": "Navigation",
+        "bindings": [
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "key", "usage": 68, "usagePage": "keyboard" },
+          { "type": "key", "usage": 58, "usagePage": "keyboard" },
+          { "type": "key", "usage": 59, "usagePage": "keyboard" },
+          { "type": "key", "usage": 60, "usagePage": "keyboard" },
+          { "type": "raw", "zmk": "&kp 84344875", "label": "Key Press 84344875 NO" },
+          { "type": "key", "usage": 75, "usagePage": "keyboard" },
+          { "type": "key", "usage": 74, "usagePage": "keyboard" },
+          { "type": "key", "usage": 82, "usagePage": "keyboard" },
+          { "type": "key", "usage": 77, "usagePage": "keyboard" },
+          { "type": "key", "usage": 101, "usagePage": "keyboard" },
+          { "type": "key", "usage": 69, "usagePage": "keyboard" },
+          { "type": "key", "usage": 61, "usagePage": "keyboard" },
+          { "type": "key", "usage": 62, "usagePage": "keyboard" },
+          { "type": "key", "usage": 63, "usagePage": "keyboard" },
+          { "type": "raw", "zmk": "&kp 50790441", "label": "Key Press 50790441 NO" },
+          { "type": "key", "usage": 78, "usagePage": "keyboard" },
+          { "type": "key", "usage": 80, "usagePage": "keyboard" },
+          { "type": "key", "usage": 81, "usagePage": "keyboard" },
+          { "type": "key", "usage": 79, "usagePage": "keyboard" },
+          { "type": "key", "usage": 76, "usagePage": "keyboard" },
+          { "type": "trans" },
+          { "type": "key", "usage": 64, "usagePage": "keyboard" },
+          { "type": "key", "usage": 65, "usagePage": "keyboard" },
+          { "type": "key", "usage": 66, "usagePage": "keyboard" },
+          { "type": "none" },
+          { "type": "none" },
+          { "type": "none" },
+          { "type": "raw", "zmk": "&runtime_tap_dance 10", "label": "Runtime Tap Dance G NO" },
+          { "type": "to", "layer": 0 },
+          { "type": "key", "usage": 40, "usagePage": "keyboard" },
+          { "type": "trans" },
+          { "type": "raw", "zmk": "&behavior_sk_kp LEFT_CONTROL LEFT_CONTROL", "label": "behavior_sk_kp LCTRL LCTRL" },
+          { "type": "key", "usage": 67, "usagePage": "keyboard" },
+          { "type": "to", "layer": 1 },
+          { "type": "trans" }
+        ]
+      },
+      {
+        "name": "System",
+        "bindings": [
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "none" },
+          { "type": "none" },
+          { "type": "none" },
+          { "type": "none" },
+          { "type": "none" },
+          { "type": "bluetooth", "action": "select", "profile": 0 },
+          { "type": "bluetooth", "action": "select", "profile": 1 },
+          { "type": "bluetooth", "action": "select", "profile": 2 },
+          { "type": "bluetooth", "action": "select", "profile": 3 },
+          { "type": "none" },
+          { "type": "none" },
+          { "type": "none" },
+          { "type": "none" },
+          { "type": "none" },
+          { "type": "raw", "zmk": "&bl BL_DEC", "label": "Backlight BL_DEC NO" },
+          { "type": "raw", "zmk": "&dpi Decrease trackpad DPI", "label": "DPI Decrease trackpad DPI NO" },
+          { "type": "raw", "zmk": "&bl BL_TOG", "label": "Backlight BL_TOG NO" },
+          { "type": "raw", "zmk": "&dpi Increase trackpad DPI", "label": "DPI Increase trackpad DPI NO" },
+          { "type": "raw", "zmk": "&bl BL_INC", "label": "Backlight BL_INC NO" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "none" },
+          { "type": "none" },
+          { "type": "none" },
+          { "type": "raw", "zmk": "&runtime_tap_dance 6", "label": "Runtime Tap Dance C NO" },
+          { "type": "raw", "zmk": "&runtime_tap_dance 7", "label": "Runtime Tap Dance D NO" },
+          { "type": "raw", "zmk": "&runtime_tap_dance 8", "label": "Runtime Tap Dance E NO" },
+          { "type": "raw", "zmk": "&runtime_tap_dance 9", "label": "Runtime Tap Dance F NO" },
+          { "type": "to", "layer": 0 },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "to", "layer": 0 },
+          { "type": "trans" }
+        ]
+      },
+      {
+        "name": "Mouse",
+        "bindings": [
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "mouse_button", "button": 2 },
+          { "type": "mouse_button", "button": 1 },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" }
+        ]
+      },
+      {
+        "name": "Shift+Symbols",
+        "bindings": [
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "key", "usage": 53, "usagePage": "keyboard" },
+          { "type": "raw", "zmk": "&kp 34013237", "label": "Key Press 34013237 NO" },
+          { "type": "raw", "zmk": "&kp 34013216", "label": "Key Press 34013216 NO" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "key", "usage": 47, "usagePage": "keyboard" },
+          { "type": "key", "usage": 48, "usagePage": "keyboard" },
+          { "type": "key", "usage": 46, "usagePage": "keyboard" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "raw", "zmk": "&kp 34013217", "label": "Key Press 34013217 NO" },
+          { "type": "raw", "zmk": "&kp 34013218", "label": "Key Press 34013218 NO" },
+          { "type": "raw", "zmk": "&kp 34013219", "label": "Key Press 34013219 NO" },
+          { "type": "raw", "zmk": "&kp 34013240", "label": "Key Press 34013240 NO" },
+          { "type": "trans" },
+          { "type": "raw", "zmk": "&kp 34013231", "label": "Key Press 34013231 NO" },
+          { "type": "raw", "zmk": "&kp 34013232", "label": "Key Press 34013232 NO" },
+          { "type": "trans" },
+          { "type": "key", "usage": 76, "usagePage": "keyboard" },
+          { "type": "trans" },
+          { "type": "raw", "zmk": "&kp 34013220", "label": "Key Press 34013220 NO" },
+          { "type": "key", "usage": 49, "usagePage": "keyboard" },
+          { "type": "raw", "zmk": "&kp 34013233", "label": "Key Press 34013233 NO" },
+          { "type": "trans" },
+          { "type": "trans" },
+          { "type": "raw", "zmk": "&kp 34013238", "label": "Key Press 34013238 NO" },
+          { "type": "raw", "zmk": "&kp 34013239", "label": "Key Press 34013239 NO" },
+          { "type": "trans" },
+          { "type": "raw", "zmk": "&kp 34013224", "label": "Key Press 34013224 NO" },
+          { "type": "trans" },
+          { "type": "raw", "zmk": "&kp 34013223", "label": "Key Press 34013223 NO" },
+          { "type": "raw", "zmk": "&kp 34013228", "label": "Key Press 34013228 NO" },
+          { "type": "trans" },
+          { "type": "trans" }
+        ]
+      }
+    ],
+    "combos": [
+      { "positions": [33, 38], "binding": { "type": "raw", "zmk": "local-id:7855 10 0", "label": "Runtime Tap Dance G NO" } }
+    ]
+  },
+  "runtimeTapDance": {
+    "version": 1,
+    "slots": [
+      {
+        "enabled": true, "name": "Trackpad press", "tappingTerm": 1000, "flavor": 2,
+        "actions": [
+          { "behavior": "Mouse Key Press", "param1": 1, "param2": 0 },
+          { "behavior": "Mouse Key Press", "param1": 2, "param2": 0 },
+          null,
+          null, null, null, null, null
+        ]
+      },
+      {
+        "enabled": true, "name": "Back key", "tappingTerm": 200, "flavor": 2,
+        "actions": [
+          { "behavior": "Key Press", "param1": 458793, "param2": 0 },
+          { "behavior": "Key Press", "param1": 458993, "param2": 0 },
+          null,
+          null, null, null, null, null
+        ]
+      },
+      {
+        "enabled": true, "name": "Call key", "tappingTerm": 300, "flavor": 2,
+        "actions": [
+          { "behavior": "Key Press", "param1": 458809, "param2": 0 },
+          { "behavior": "Mouse Key Press", "param1": 1, "param2": 0 },
+          { "behavior": "Caps Word", "param1": 0, "param2": 0 },
+          null, null, null, null, null
+        ]
+      },
+      {
+        "enabled": true, "name": "End key", "tappingTerm": 300, "flavor": 2,
+        "actions": [
+          { "behavior": "Key Press", "param1": 458795, "param2": 0 },
+          { "behavior": "Mouse Key Press", "param1": 2, "param2": 0 },
+          null,
+          null, null, null, null, null
+        ]
+      },
+      {
+        "enabled": true, "name": "SYM key", "tappingTerm": 400, "flavor": 0,
+        "actions": [
+          { "behavior": "Sticky Layer", "param1": 1, "param2": 0 },
+          { "behavior": "Momentary Layer", "param1": 1, "param2": 0 },
+          { "behavior": "To Layer", "param1": 1, "param2": 0 },
+          null, null, null, null, null
+        ]
+      },
+      {
+        "enabled": true, "name": "$ key", "tappingTerm": 400, "flavor": 0,
+        "actions": [
+          { "behavior": "Sticky Layer", "param1": 2, "param2": 0 },
+          { "behavior": "Momentary Layer", "param1": 2, "param2": 0 },
+          { "behavior": "To Layer", "param1": 2, "param2": 0 },
+          null, null, null, null, null
+        ]
+      },
+      {
+        "enabled": true, "name": "2x bootloader", "tappingTerm": 400, "flavor": 2,
+        "actions": [
+          { "behavior": "None", "param1": 0, "param2": 0 },
+          null,
+          { "behavior": "Bootloader", "param1": 0, "param2": 0 },
+          null, null, null, null, null
+        ]
+      },
+      {
+        "enabled": true, "name": "2x clear BT", "tappingTerm": 400, "flavor": 2,
+        "actions": [
+          { "behavior": "None", "param1": 0, "param2": 0 },
+          null,
+          { "behavior": "Bluetooth", "param1": 0, "param2": 0 },
+          null, null, null, null, null
+        ]
+      },
+      {
+        "enabled": true, "name": "2x USB/BT out", "tappingTerm": 400, "flavor": 2,
+        "actions": [
+          { "behavior": "None", "param1": 0, "param2": 0 },
+          null,
+          { "behavior": "Output Selection", "param1": 0, "param2": 0 },
+          null, null, null, null, null
+        ]
+      },
+      {
+        "enabled": true, "name": "2x reboot", "tappingTerm": 400, "flavor": 2,
+        "actions": [
+          { "behavior": "None", "param1": 0, "param2": 0 },
+          null,
+          { "behavior": "Reset", "param1": 0, "param2": 0 },
+          null, null, null, null, null
+        ]
+      },
+      {
+        "enabled": true, "name": "hold 1s: system", "tappingTerm": 1000, "flavor": 2,
+        "actions": [
+          { "behavior": "None", "param1": 0, "param2": 0 },
+          { "behavior": "To Layer", "param1": 3, "param2": 0 },
+          null,
+          null, null, null, null, null
+        ]
+      },
+      { "enabled": false, "name": "", "tappingTerm": 200, "flavor": 2, "actions": [null, null, null, null, null, null, null, null] },
+      { "enabled": false, "name": "", "tappingTerm": 200, "flavor": 2, "actions": [null, null, null, null, null, null, null, null] },
+      { "enabled": false, "name": "", "tappingTerm": 200, "flavor": 2, "actions": [null, null, null, null, null, null, null, null] },
+      { "enabled": false, "name": "", "tappingTerm": 200, "flavor": 2, "actions": [null, null, null, null, null, null, null, null] },
+      { "enabled": false, "name": "", "tappingTerm": 200, "flavor": 2, "actions": [null, null, null, null, null, null, null, null] }
+    ]
+  },
+  "settings": {
+    "trackpad": {
+      "dpiIndex": 29,
+      "mode": 0,
+      "modeSwitchEnabled": false,
+      "scrollSpeedPercent": 100,
+      "scrollInvertX": false,
+      "scrollInvertY": false,
+      "burstEnabled": false,
+      "burstMultiplier": 1,
+      "modeArrowKey": -1,
+      "modeFastKey": 36,
+      "modeSlowKey": 35,
+      "modeFastScrollKey": -1,
+      "modeScrollKey": 33,
+      "smoothScrollEnabled": false,
+      "arrowSwipeThreshold": 34,
+      "scrollBurstEnabled": false,
+      "scrollBurstMultiplier": 1,
+      "capsLockScrollEnabled": true,
+      "mouseLayerEnabled": true,
+      "touchOnMs": 1000
+    }
+  }
+}

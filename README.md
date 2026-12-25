@@ -5,8 +5,44 @@
 ### [Questions or need more info? Join my Discord Channel!](https://discord.gg/WzPthAmMbP)  
 ### [Ready to Buy? Click Here!](#where-to-buy---)  
 
+## ZitaoTech Q20 of 2026
+The next two parts are about the **ZitaoTech Q20 of 2026**: 40 keys, no shoulder keys, Bluetooth name `ZitaoTech_q20`. The rest of this page is about the BBQ20 of 2024, which is wired differently.
+
+There are two ways to get the Q10 layout on it:
+- [Import it into the factory firmware](#q10-layout-on-the-factory-firmware). Nothing is flashed. Try this first.
+- [Flash the firmware in this repository](#firmware-in-this-repository), for what the factory firmware cannot do.
+
+From the manufacturer: [ZitaoTech Studio, with the manual and the firmware](https://zitao.tech/), and the [source of the factory firmware](https://github.com/DZT970525/zmk/tree/main/app/boards/zitaotech/zitaotech_q20).
+
+## Q10 layout on the factory firmware
+[studio/q20-q10-layout.json](studio/q20-q10-layout.json) is a settings file for ZitaoTech Studio. It fits the factory firmware V1.06 to V1.12. It was checked against the firmware images and in the keyboard simulator of ZitaoTech Studio, not on a keyboard yet.
+
+1. Connect the keyboard with a data cable and switch its output to USB: with the factory layout tap the right aA, then double-tap $ (a single tap starts the bootloader; plug the cable in again to leave it). On USB output the trackpad flashes once a second.
+2. Open https://zitao.tech/ in Chrome or Edge, click Connect via USB and choose the keyboard.
+3. Import/Export: Read keyboard, Export, Save JSON file. Keep this backup. Writing cannot be undone, and importing the backup is the way back.
+4. Import: Choose JSON file, look through the changes, Write to keyboard.
+
+Before importing, check that the trackpad works: the layout has no key to turn it on. The file also sets the trackpad settings, to the factory values except for the mode keys, so set the pointer speed again if you had changed it. Holding alt no longer turns the trackpad into arrow keys, as that would send Alt + arrow; the Touchpad page can assign this to another key.
+
+The layout is the one of the firmware [below](#layers), except for this:
+| | Factory firmware with this file | Q10 and the firmware below |
+|:---|:---|:---|
+| Scroll mode | tap Call: Caps Lock on/off, which also makes letters capitals. Or hold $ and swipe, without Caps Lock; keep $ down for at least 0.4 s, a shorter press counts as a tap | tap Call: Scroll Lock on/off |
+| Slanted swipe in scroll mode | scrolls both ways | scrolls one way |
+| Caps Word | double-tap Call | Shift + Call |
+| Second symbols, such as \` and [ | SYM, then aA, then the key | aA before or after SYM |
+| alt, 0 (Ctrl) or aA together with a tapped SYM or $ | alt, 0 or aA first | any order |
+| Tapped alt, 0 and aA wait for the next key | 1 s | 2 s |
+| Delete | $ then ←, or SYM, aA, ← | Shift + ← |
+| Pressing the trackpad | the pointer can still move, the click comes on release | the pointer stays put |
+| Mouse buttons on Call and End | after 0.3 s | after 0.2 s (Q10: shoulder keys) |
+| System layer | hold $ + SYM for 1 s, or tap $ and hold M for 1 s | hold $ + SYM for 1 s |
+| P on the system layer | nothing, Studio cannot assign the trackpad power | trackpad power |
+
+Of the Q10 fixes, the factory firmware already keeps slow pointer movements and small scroll movements, and scrolls sideways. One could not be checked without the keyboard: hold Q and press E, both letters must appear. If one is missing, only other firmware can fix it.
+
 ## Firmware in this repository
-ZMK v0.3.0 firmware for the **ZitaoTech Q20 of 2026**: 40 keys, no shoulder keys, Bluetooth name `ZitaoTech_q20`. The rest of this page is about the BBQ20 of 2024, which is wired differently. Do not flash this firmware on a BBQ20.
+ZMK v0.3.0 firmware for the ZitaoTech Q20 of 2026. Do not flash it on a BBQ20.
 
 **Never flash BBQ20 firmware, such as the files in [Firmware](Firmware), on the 2026 model.** It waits forever for a clock crystal while starting, and the trackpad does not lead back to the bootloader from it.
 
@@ -14,11 +50,11 @@ The board and its drivers are in [config/boards/arm/zitaotech_q20](config/boards
 
 ### Flashing, and going back to the factory firmware
 1. Start the bootloader: switch the keyboard off and unplug it, hold the trackpad down, plug the USB cable in, and let go when the drive `NICENANO` appears. This works with the factory firmware and with this one, also when the rest of the firmware does not start. V double-tapped on the system layer does the same.
-2. Before the first flash, copy `CURRENT.UF2` from that drive to the computer. It is the factory firmware and the only way back to it. It holds the program only, not the settings and pairings.
+2. Before the first flash, copy `CURRENT.UF2` from that drive to the computer. It is the exact factory firmware the keyboard came with, without the settings and pairings. The factory firmware can also be downloaded from the Firmware Update page of [ZitaoTech Studio](https://zitao.tech/), without a keyboard through its keyboard simulator.
 3. When changing between the factory firmware and this one, in either direction, copy `settings_reset-zitaotech_q20-zmk.uf2` to the drive first. It erases the saved settings and pairings, which the other firmware would misread, and brings the drive back by itself.
-4. Copy `zitaotech_q20-zmk.uf2`, or the saved `CURRENT.UF2`, to the drive. Remove the old pairing on the computer or phone and pair again.
+4. Copy `zitaotech_q20-zmk.uf2`, or the factory firmware, to the drive. Remove the old pairing on the computer or phone and pair again.
 
-The factory firmware can do things this one cannot: remapping with Vial, macros, combos and tap dances set up at run time, pointer acceleration, LED effects per layer. This one can be remapped over USB with [ZMK Studio](https://zmk.studio).
+The factory firmware can do things this one cannot: macros, combos, tap dances and trackpad settings in ZitaoTech Studio, pointer acceleration, LED effects per layer. This one can be remapped over USB with [ZMK Studio](https://zmk.studio).
 
 ### Layers
 Sticky keys (aA, alt, 0 tapped) apply to the next key only and are released after 2 s.
