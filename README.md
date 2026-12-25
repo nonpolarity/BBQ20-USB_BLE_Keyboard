@@ -6,13 +6,23 @@
 ### [Ready to Buy? Click Here!](#where-to-buy---)  
 
 ## ZitaoTech Q20 of 2026
-The next two parts are about the **ZitaoTech Q20 of 2026**: 40 keys, no shoulder keys, Bluetooth name `ZitaoTech_q20`. The rest of this page is about the BBQ20 of 2024, which is wired differently.
+This part and the next two are about the **ZitaoTech Q20 of 2026**: 40 keys, no shoulder keys, Bluetooth name `ZitaoTech_q20`. The rest of this page is about the BBQ20 of 2024, which is wired differently.
 
 There are two ways to get the Q10 layout on it:
 - [Import it into the factory firmware](#q10-layout-on-the-factory-firmware). Nothing is flashed. Try this first.
 - [Flash the firmware in this repository](#firmware-in-this-repository), for what the factory firmware cannot do.
 
 From the manufacturer: [ZitaoTech Studio, with the manual and the firmware](https://zitao.tech/), and the [source of the factory firmware](https://github.com/DZT970525/zmk/tree/main/app/boards/zitaotech/zitaotech_q20).
+
+### Layer diagrams
+The layout as imported into the factory firmware. The last note in each diagram, in colour, lists what is different in the firmware of this repository. The two keys called aA on this page are the ones printed ⇧.
+
+<p align="center">
+<img width="800" alt="第 0 层 · QWERTY" src="docs/keymap/keymap-0-qwerty.png" />
+<img width="800" alt="第 1 层 · 数字与符号" src="docs/keymap/keymap-1-symbols.png" />
+<img width="800" alt="第 2 层 · 导航与 F 键" src="docs/keymap/keymap-2-navigation.png" />
+<img width="800" alt="第 3 层 · 系统" src="docs/keymap/keymap-3-system.png" />
+</p>
 
 ## Q10 layout on the factory firmware
 [studio/q20-q10-layout.json](studio/q20-q10-layout.json) is a settings file for ZitaoTech Studio. It fits the factory firmware V1.06 to V1.12. It was checked against the firmware images and in the keyboard simulator of ZitaoTech Studio, not on a keyboard yet.
@@ -57,6 +67,8 @@ The board and its drivers are in [config/boards/arm/zitaotech_q20](config/boards
 The factory firmware can do things this one cannot: macros, combos, tap dances and trackpad settings in ZitaoTech Studio, pointer acceleration, LED effects per layer. This one can be remapped over USB with [ZMK Studio](https://zmk.studio).
 
 ### Layers
+The [layer diagrams](#layer-diagrams) show these layers too, with the differences in their last note.
+
 Sticky keys (aA, alt, 0 tapped) apply to the next key only and are released after 2 s.
 
 **Layer 0, QWERTY**
@@ -82,7 +94,7 @@ Sticky keys (aA, alt, 0 tapped) apply to the next key only and are released afte
 **Layer 3, system**
 | Key | Action |
 |:---|:---|
-| Y U I O | select Bluetooth device 1-4 |
+| Y U I O | select Bluetooth device 0-3 |
 | P (double tap) | trackpad power on/off |
 | G / J / L | key backlight down / on-off / up |
 | H / K | trackpad level down / up: the pointer speed and the brightness of the trackpad LED |
